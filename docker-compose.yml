@@ -1,0 +1,31 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    env_file:
+      - ./backend/.env
+    ports:
+      - "8000:8000"
+    volumes:
+      # allow backend to talk to docker engine for sandbox runs (Docker Desktop)
+      - //var/run/docker.sock:/var/run/docker.sock
+    # Sandbox images are built via `docker compose build` (they don't run as services).
+
+  sandbox-python:
+    image: codegolf-python:latest
+    build:
+      context: ./backend/sandbox/python
+    profiles: ["build"]
+
+  sandbox-node:
+    image: codegolf-node:latest
+    build:
+      context: ./backend/sandbox/node
+    profiles: ["build"]
+
+  sandbox-c:
+    image: codegolf-c:latest
+    build:
+      context: ./backend/sandbox/c
+    profiles: ["build"]
+
